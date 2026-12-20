@@ -126,7 +126,8 @@ try:
         textNew = '\n'.join(extracted_lines)
 
         response = client.chat.completions.create(
-          model="gpt-4o-mini",
+          model="gpt-6-luna",
+          reasoning_effort="none",
           messages=[
             {
               "role": "system",
@@ -143,8 +144,7 @@ try:
             },
           ],
           temperature=0,
-          max_tokens=1000,
-          top_p=1,
+          max_completion_tokens=1000,
           frequency_penalty=0,
           presence_penalty=0,
           response_format={
